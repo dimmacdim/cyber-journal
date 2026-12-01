@@ -41,9 +41,10 @@ What this shows:
 
 ## What went wrong and how I fixed it
 
-- _Gonna fill this in. Stuff like Secure Boot, BitLocker, how big to make the partitions, Wi-Fi drivers, whatever actually came up._
+Nothing really went wrong. Everything was smooth from start to finish.
 
 ## What I learned
 
+- How to do the whole process of installing Debian: downloading the Debian ISO, putting it onto my USB with Rufus, booting from the USB, then configuring the install, which was very easy, and in the end running it as a dual boot next to Windows.
 - Every GPT partition has a type code that tells you what it's for, even if your OS can't actually read what's inside it.
 - UEFI boots from an EFI System Partition, and with a dual boot you can either share one or have two like I do.
