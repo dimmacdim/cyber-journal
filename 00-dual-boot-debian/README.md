@@ -1,50 +1,49 @@
-# 00 · Dual boot Debian + Windows 11
+# 00 · Dual booting Debian with Windows 11
 
 **Date:** 2026-12-01
-**Roadmap topics:** Operating Systems (Windows, Linux) · Installation and Configuration · Understand Permissions
+**Roadmap topics:** Operating Systems (Windows, Linux), Installation and Configuration, Understand Permissions
 
 ## What I did
 
-Installed Debian Linux alongside Windows 11 Pro on a single 1 TB NVMe SSD, so the laptop can boot into either one.
-Both systems use UEFI with a GPT partition table.
+So I put Debian on my Windows laptop as a dual boot. Both of them are on the same 1 TB SSD, and when I turn the laptop on I can pick which one I want to boot into. It's all UEFI with a GPT partition table.
 
-## Evidence (collected from the Windows side)
+## Proof (from the Windows side)
 
-Partition table, read with PowerShell `Get-Partition`:
+I checked the partitions from Windows with PowerShell (`Get-Partition`) and this is what's on the drive:
 
 ```text
-Partition  Size      GPT type GUID                           Meaning
+Partition  Size      GPT type GUID                           What it is
 ---------  --------  --------------------------------------  ---------------------------------
 1          0.2 GB    c12a7328-f81f-11d2-ba4b-00a0c93ec93b    EFI System Partition (Windows)
 2          < 0.1 GB  e3c9e316-0b5c-4db8-817d-f92df00215ae    Microsoft Reserved
 3          366.8 GB  ebd0a0a2-b9e5-4433-87c0-68b6b72699c7    Windows C: (NTFS)
 4          0.9 GB    de94bba4-06d1-4d40-a16a-bfd50179d6ac    Windows Recovery
-5          1 GB      c12a7328-f81f-11d2-ba4b-00a0c93ec93b    EFI System Partition (second, Debian's)
-6          554.8 GB  0fc63daf-8483-4772-8e79-3d69d8477de4    Linux filesystem (Debian root)
+5          1 GB      c12a7328-f81f-11d2-ba4b-00a0c93ec93b    EFI System Partition (the second one, Debian's)
+6          554.8 GB  0fc63daf-8483-4772-8e79-3d69d8477de4    Linux filesystem (Debian)
 7          30.2 GB   0657fd6d-a4ab-43c4-84e5-0933c84b4f4f    Linux swap
 ```
 
-What this proves:
+What this shows:
 
-- `0fc63daf-…` is the standard GPT type for a **Linux filesystem**. Windows can't read it, so it shows as "Unknown".
-- `0657fd6d-…` is the standard GPT type for **Linux swap**.
-- A **second EFI System Partition** (1 GB) holds the Debian bootloader (GRUB), separate from the Windows one.
-- Windows keeps its own system, reserved, C: and recovery partitions untouched, so both systems boot from the same disk.
+- `0fc63daf-…` is the standard code for a Linux filesystem. Windows can't read it, so it just says "Unknown". That's Debian.
+- `0657fd6d-…` is the code for Linux swap.
+- There's a second EFI partition (1 GB) that has Debian's boot loader (GRUB) on it, separate from the Windows one.
+- All the Windows partitions are still there and untouched, so both systems live on the same drive.
 
-## Evidence still to add (from the Debian side)
+## Still to add (from Debian)
 
-- [ ] Photo of the GRUB boot menu showing both Debian and Windows Boot Manager
-- [ ] Output of `lsblk -f` (partitions and file systems)
-- [ ] Output of `sudo efibootmgr -v` (both UEFI boot entries)
-- [ ] Output of `fastfetch` (install with `sudo apt install fastfetch`)
+- [ ] A photo of the GRUB menu with both Debian and Windows Boot Manager on it
+- [ ] Output of `lsblk -f`
+- [ ] Output of `sudo efibootmgr -v`
+- [ ] Output of `fastfetch` (`sudo apt install fastfetch`)
 
-> Before pasting: remove serial numbers, UUIDs you don't need, your username, hostname and any IP addresses.
+> Note to self: take out serial numbers, my username, hostname and any IP addresses before I paste anything in.
 
-## Problems and fixes
+## What went wrong and how I fixed it
 
-- _To fill in: anything that went wrong during the install (Secure Boot, BitLocker, partition sizing, Wi-Fi drivers) and how I fixed it._
+- _Gonna fill this in. Stuff like Secure Boot, BitLocker, how big to make the partitions, Wi-Fi drivers, whatever actually came up._
 
 ## What I learned
 
-- GPT partition types identify what each partition is for, even when the OS can't read the file system.
-- UEFI systems boot from an EFI System Partition; a dual boot can share one or use two, as here.
+- Every GPT partition has a type code that tells you what it's for, even if your OS can't actually read what's inside it.
+- UEFI boots from an EFI System Partition, and with a dual boot you can either share one or have two like I do.
