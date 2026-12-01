@@ -57,6 +57,12 @@ What this shows:
 - `BootCurrent: 0001` means the machine was booted into Debian when I ran this.
 - Debian is first in the boot order, so GRUB comes up first and I pick Windows or Debian from there.
 
-## Still to add
+## 4. The GRUB boot menu
 
-- [ ] Photo of the GRUB menu showing both Debian and Windows Boot Manager
+Photo of the boot menu I get when I turn the laptop on:
+
+![GRUB menu showing Debian and Windows Boot Manager](grub-menu.jpg)
+
+It shows Debian GNU/Linux, Windows Boot Manager (on /dev/nvme0n1p1) and UEFI Firmware Settings, so I can pick either OS every time I boot.
+
+Note to self: I stripped the location and phone info out of the photo before uploading.
